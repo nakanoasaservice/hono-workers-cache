@@ -216,7 +216,7 @@ importers:
         version: 7.0.2
       wrangler:
         specifier: ^4.111.0
-        version: 4.167.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1)
+        version: 4.168.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1)
 
   examples/honox:
     dependencies:
@@ -228,14 +228,14 @@ importers:
         version: link:../..
       honox:
         specifier: ^0.1.44
-        version: 0.1.63(hono@4.13.23)(miniflare@4.20260710.0)(supports-color@10.2.2)(wrangler@4.167.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1))
+        version: 0.1.63(hono@4.13.23)(miniflare@4.20260710.0)(supports-color@10.2.2)(wrangler@4.168.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1))
     devDependencies:
       '@hono/vite-build':
         specifier: ^1.7.1
         version: 1.11.1(hono@4.13.23)
       '@hono/vite-dev-server':
         specifier: ^0.26.1
-        version: 0.26.1(hono@4.13.23)(miniflare@4.20260710.0)(wrangler@4.167.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1))
+        version: 0.26.1(hono@4.13.23)(miniflare@4.20260710.0)(wrangler@4.168.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1))
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -247,7 +247,7 @@ importers:
         version: 1.8.0(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1)(vitest@5.1.1)
       wrangler:
         specifier: ^4.111.0
-        version: 4.167.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1)
+        version: 4.168.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1)
 
 packages:
 
@@ -2071,8 +2071,8 @@ packages:
     engines: {node: '>=22.0.0'}
     hasBin: true
 
-  miniflare@5.20261123.0-beta:
-    resolution: {integrity: sha512-ObCOK12WQjUw2yWJH8olMzDSkXaj8xlmZkfJp0MU7y/gnvfv9cBGj9o075ywFeBCBoKopRy8J9Ci3Sh4cquoxg==}
+  miniflare@5.20261123.1-beta:
+    resolution: {integrity: sha512-o2a+xv6Ug144FgUJm7ciSWMiI7R0OH0svGCfqb1+6l9cUfZebc6YMWIK43PeyzWr3x6BLq2j4O9i8BsKk055oA==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       kerberos: ^2.0.0
@@ -2388,8 +2388,8 @@ packages:
     engines: {node: '>=16'}
     hasBin: true
 
-  wrangler@4.167.0:
-    resolution: {integrity: sha512-9P1rSUpjH96RSIEntUjkycglR5m3WcwwYRjPqbf9VN83Wizhk5s7J+Q3g5eUZGGTgtPhv763KZ4hw3jFnUjlTg==}
+  wrangler@4.168.0:
+    resolution: {integrity: sha512-CqxlSPbapKwhH2moKcJlWCYqzB/Gk93rKQcul0KioLLYDKgJpuwuddE5rminAgDkI0YyEjzw4MoCasojog4lJw==}
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
@@ -2668,23 +2668,23 @@ snapshots:
     dependencies:
       hono: 4.13.23
 
-  '@hono/vite-dev-server@0.25.3(hono@4.13.23)(miniflare@4.20260710.0)(wrangler@4.167.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1))':
+  '@hono/vite-dev-server@0.25.3(hono@4.13.23)(miniflare@4.20260710.0)(wrangler@4.168.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1))':
     dependencies:
       '@hono/node-server': 2.1.9(hono@4.13.23)
       hono: 4.13.23
       minimatch: 11.0.9
     optionalDependencies:
       miniflare: 4.20260710.0
-      wrangler: 4.167.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1)
+      wrangler: 4.168.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1)
 
-  '@hono/vite-dev-server@0.26.1(hono@4.13.23)(miniflare@4.20260710.0)(wrangler@4.167.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1))':
+  '@hono/vite-dev-server@0.26.1(hono@4.13.23)(miniflare@4.20260710.0)(wrangler@4.168.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1))':
     dependencies:
       '@hono/node-server': 2.1.9(hono@4.13.23)
       hono: 4.13.23
       minimatch: 11.0.9
     optionalDependencies:
       miniflare: 4.20260710.0
-      wrangler: 4.167.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1)
+      wrangler: 4.168.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1)
 
   '@img/colour@1.1.0': {}
 
@@ -3663,13 +3663,13 @@ snapshots:
 
   hono@4.13.23: {}
 
-  honox@0.1.63(hono@4.13.23)(miniflare@4.20260710.0)(supports-color@10.2.2)(wrangler@4.167.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1)):
+  honox@0.1.63(hono@4.13.23)(miniflare@4.20260710.0)(supports-color@10.2.2)(wrangler@4.168.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1)):
     dependencies:
       '@babel/generator': 7.29.1
       '@babel/parser': 7.29.3
       '@babel/traverse': 7.29.0(supports-color@10.2.2)
       '@babel/types': 7.29.0
-      '@hono/vite-dev-server': 0.25.3(hono@4.13.23)(miniflare@4.20260710.0)(wrangler@4.167.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1))
+      '@hono/vite-dev-server': 0.25.3(hono@4.13.23)(miniflare@4.20260710.0)(wrangler@4.168.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1))
       hono: 4.13.23
       jsonc-parser: 3.3.1
       precinct: 12.2.0(supports-color@10.2.2)
@@ -3777,7 +3777,7 @@ snapshots:
       - utf-8-validate
     optional: true
 
-  miniflare@5.20261123.0-beta(@types/node@18.19.130):
+  miniflare@5.20261123.1-beta(@types/node@18.19.130):
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
       sharp: 0.35.5(@types/node@18.19.130)
@@ -4183,7 +4183,7 @@ snapshots:
       '@cloudflare/workerd-linux-arm64': 1.20261123.1
       '@cloudflare/workerd-windows-64': 1.20261123.1
 
-  wrangler@4.167.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1):
+  wrangler@4.168.0(@types/node@18.19.130)(@vitest/browser-preview@5.1.1)(@vitest/ui@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@18.19.130)(esbuild@0.28.2)(typescript@7.0.2)(unrun@0.3.1))(vitest@5.1.1):
     dependencies:
       '@cloudflare/kv-asset-handler': 0.5.1
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261123.1)
@@ -4193,7 +4193,7 @@ snapshots:
       cloudflare: 5.2.0
       devtools-protocol: 0.0.1182435
       esbuild: 0.28.2
-      miniflare: 5.20261123.0-beta(@types/node@18.19.130)
+      miniflare: 5.20261123.1-beta(@types/node@18.19.130)
       path-to-regexp: 6.3.0
       undici: 7.30.2
       unenv: 2.0.0-rc.24
