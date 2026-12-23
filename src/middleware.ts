@@ -176,9 +176,11 @@ export function workersCache(
     const collected: string[] = [];
     const optTags = typeof opts.tags === "function" ? opts.tags(c) : opts.tags;
     if (optTags) collected.push(...optTags);
-    // Called after next(), so this resolves to the route template of the
-    // handler that actually produced the response.
-    const matchedRoutePath = routePath(c);
+    // Called after next(). Hono v5 restores `c.req.routeIndex` once downstream
+    // handlers finish, so resolve the last matched route explicitly (index -1)
+    // instead of relying on the current index. This keeps the same result on
+    // Hono v4, where the index stays at the final handler.
+    const matchedRoutePath = routePath(c, -1);
     if (useRouteTag && matchedRoutePath && matchedRoutePath !== "/*") {
       collected.push(`route:${matchedRoutePath}`);
     }
