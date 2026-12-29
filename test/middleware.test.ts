@@ -89,6 +89,36 @@ describe("workersCache — split headers from one cacheLife", () => {
     expect(res.headers.get("Cache-Tag")).toBe("route:/blog/:id,path:/blog/123");
   });
 
+  it("tags with the route that responded, not with a later route that also matches", async () => {
+    const app = new Hono();
+    app.use("/blog/*", workersCache("hours"));
+    app.get("/blog/latest", (c) => c.text("latest"));
+    app.get("/blog/:id", (c) => c.text("post"));
+    app.get("/news/:id", workersCache("hours"), (c) => c.text("news"));
+    app.get("*", (c) => c.text("fallback"));
+
+    const tags = async (path: string) => (await app.request(path)).headers.get("Cache-Tag");
+    expect(await tags("/blog/123")).toBe("route:/blog/:id,path:/blog/123");
+    expect(await tags("/blog/latest")).toBe("route:/blog/latest,path:/blog/latest");
+    expect(await tags("/news/123")).toBe("route:/news/:id,path:/news/123");
+  });
+
+  it("tags with the route that responded when workersCache() is nested", async () => {
+    const app = new Hono();
+    app.use("/blog/*", workersCache("hours"));
+    // Drops the inner policy, so the outer middleware is the one that tags.
+    app.use("/blog/*", async (c, next) => {
+      await next();
+      c.res.headers.delete("Cache-Control");
+      c.res.headers.delete("Cache-Tag");
+    });
+    app.get("/blog/:id", workersCache("days"), (c) => c.text("post"));
+    app.get("*", (c) => c.text("fallback"));
+
+    const res = await app.request("/blog/123");
+    expect(res.headers.get("Cache-Tag")).toBe("route:/blog/:id,path:/blog/123");
+  });
+
   it("includes the mount prefix in route/path tags for sub-apps mounted via app.route()", async () => {
     // routePath() resolves to the merged pattern (mount prefix included) —
     // verified against hono 4.8.0 (peer dep lower bound) and current.

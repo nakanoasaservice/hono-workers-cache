@@ -1,4 +1,4 @@
-import type { Context, MiddlewareHandler } from "hono";
+import type { Context, HonoRequest, MiddlewareHandler } from "hono";
 import { routePath } from "hono/route";
 import {
   buildBrowserDirective,
@@ -25,6 +25,34 @@ declare module "hono" {
  * else. (A conservative subset of Cloudflare's default cacheable statuses.)
  */
 const CACHEABLE_STATUS = new Set([200, 203, 204, 301, 302, 304, 308, 404, 410]);
+
+/** Index of the last route each request was dispatched to. */
+const reachedRoutes = new WeakMap<HonoRequest, { index: number }>();
+
+/**
+ * Track the route that ends up responding. Hono v4 leaves `c.req.routeIndex` on
+ * it after next(), but v5 moves the index back to the calling middleware, and
+ * `routePath(c, -1)` is the last *matched* route, which may be a catch-all that
+ * never ran. Routes are dispatched in order, so the highest index is the answer.
+ */
+function trackReachedRoute(req: HonoRequest): { index: number } {
+  const tracked = reachedRoutes.get(req);
+  if (tracked) return tracked;
+
+  let current = req.routeIndex;
+  const reached = { index: current };
+  Object.defineProperty(req, "routeIndex", {
+    configurable: true,
+    enumerable: true,
+    get: () => current,
+    set: (index: number) => {
+      current = index;
+      reached.index = Math.max(reached.index, index);
+    },
+  });
+  reachedRoutes.set(req, reached);
+  return reached;
+}
 
 const isDev = () =>
   // @ts-expect-error -- replaced by Vite's define; may be undefined when running on workerd
@@ -129,6 +157,7 @@ export function workersCache(
   const usePathTag = opts.pathTag !== false;
 
   return async (c, next) => {
+    const reachedRoute = trackReachedRoute(c.req);
     await next();
 
     // Workers Cache only stores GET/HEAD (GET and HEAD share a cache entry)
@@ -176,11 +205,7 @@ export function workersCache(
     const collected: string[] = [];
     const optTags = typeof opts.tags === "function" ? opts.tags(c) : opts.tags;
     if (optTags) collected.push(...optTags);
-    // Called after next(). Hono v5 restores `c.req.routeIndex` once downstream
-    // handlers finish, so resolve the last matched route explicitly (index -1)
-    // instead of relying on the current index. This keeps the same result on
-    // Hono v4, where the index stays at the final handler.
-    const matchedRoutePath = routePath(c, -1);
+    const matchedRoutePath = routePath(c, reachedRoute.index);
     if (useRouteTag && matchedRoutePath && matchedRoutePath !== "/*") {
       collected.push(`route:${matchedRoutePath}`);
     }
