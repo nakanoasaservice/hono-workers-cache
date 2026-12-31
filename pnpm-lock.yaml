@@ -238,8 +238,8 @@ importers:
         specifier: ^1.7.1
         version: 1.13.0(hono@5.0.6)
       '@hono/vite-dev-server':
-        specifier: ^0.26.1
-        version: 0.26.1(hono@5.0.6)(miniflare@5.20261217.1(@types/node@24.19.5))(wrangler@4.177.0(@types/node@24.19.5)(vitest@5.1.2))
+        specifier: ^0.27.0
+        version: 0.27.0(hono@5.0.6)(miniflare@5.20261217.1(@types/node@24.19.5))(wrangler@4.177.0(@types/node@24.19.5)(vitest@5.1.2))
       typescript:
         specifier: ^7.0.2
         version: 7.1.2
@@ -545,6 +545,12 @@ packages:
     peerDependencies:
       hono: ^4 || ^5.0.0-0
 
+  '@hono/node-server@2.2.0':
+    resolution: {integrity: sha512-eRiJ2DMgLE5RPSUmU/MApJpXf5TqK3RnGdqXldPExzX/90FdXN4o92r4TDSXowMSEJ6HSNJB6XfBiuiGsqdP4g==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      hono: ^4 || ^5.0.0-0
+
   '@hono/vite-build@1.13.0':
     resolution: {integrity: sha512-L7mRCcB7e4nLZwXwyYMRok7H3NS4CKBPq3f2XsyDi2XpdDx5Sjlmc0lXVWI58BdPcbSq7ZcnMRS9SRDg+A2Ytw==}
     engines: {node: '>=18.14.1'}
@@ -564,11 +570,11 @@ packages:
       wrangler:
         optional: true
 
-  '@hono/vite-dev-server@0.26.1':
-    resolution: {integrity: sha512-OlcWoXjNogKiJhVwV/ftMK87UcsJmIBfmImSdI4e8to/ZdwNHrW9ddKw2OGHjXI5/uS2RaZr+2y+l8T9VFbCmw==}
-    engines: {node: '>=18.14.1'}
+  '@hono/vite-dev-server@0.27.0':
+    resolution: {integrity: sha512-IimvTvRqAuHox70NXFEOPvQb3pLESkryJnCmS0I5s9gQt4eFtGxoQSv3xS1z/pJRnERXye26s3tewLO3U7vbUw==}
+    engines: {node: '>=22.12.0'}
     peerDependencies:
-      hono: '*'
+      hono: '>=4.7.0'
       miniflare: '*'
       wrangler: '*'
     peerDependenciesMeta:
@@ -2439,6 +2445,10 @@ snapshots:
     dependencies:
       hono: 5.0.6
 
+  '@hono/node-server@2.2.0(hono@5.0.6)':
+    dependencies:
+      hono: 5.0.6
+
   '@hono/vite-build@1.13.0(hono@5.0.6)':
     dependencies:
       hono: 5.0.6
@@ -2452,9 +2462,9 @@ snapshots:
       miniflare: 5.20261217.1(@types/node@24.19.5)
       wrangler: 4.177.0(@types/node@24.19.5)(vitest@5.1.2)
 
-  '@hono/vite-dev-server@0.26.1(hono@5.0.6)(miniflare@5.20261217.1(@types/node@24.19.5))(wrangler@4.177.0(@types/node@24.19.5)(vitest@5.1.2))':
+  '@hono/vite-dev-server@0.27.0(hono@5.0.6)(miniflare@5.20261217.1(@types/node@24.19.5))(wrangler@4.177.0(@types/node@24.19.5)(vitest@5.1.2))':
     dependencies:
-      '@hono/node-server': 2.1.9(hono@5.0.6)
+      '@hono/node-server': 2.2.0(hono@5.0.6)
       hono: 5.0.6
       minimatch: 11.0.10
     optionalDependencies:
